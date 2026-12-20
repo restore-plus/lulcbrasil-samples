@@ -178,6 +178,81 @@ To learn more, please check the [sits R package
 book](https://e-sensing.github.io/sitsbook/index.html).
 </details>
 
+## Restore+ Project Samples for the Cerrado
+
+Samples used for training the model of the Land Use and Land Cover maps
+of the Cerrado biome from 2016 to 2025 in Restore+ Project. They form
+one set, stored in four datasets, one per year; each time series covers
+the two years that end in that year.
+
+### Land Use and Land Cover in Brazilian Cerrado Biome (2017-2024)
+
+The following table presents the metadata of this samples:
+
+| **Attribute** | **Details** |
+|----|----|
+| **Samples ID** | `samples_cerrado_landsat_2018`, `samples_cerrado_landsat_2020`, `samples_cerrado_landsat_2022`, `samples_cerrado_landsat_2024` |
+| **Samples region** | Cerrado biome (Brazil) |
+| **Samples size** | `120619` location points |
+| **Samples collection methodology** | Based on the samples of [Simoes et al. (2021)](https://doi.org/10.3390/rs13132428), refined and extended by the project team in successive rounds through visual interpretation, comparison with existing information, cluster analysis, and classification assessment. |
+| **Samples time period** | `2017-01-01` to `2024-12-01`, in four two-year periods |
+| **Samples labels** | `Annual_Crop`,`Cerradao`,`Cerrado`,`Mangrove`,`Nat_NonVeg`,`Open_Cerrado`,`Pasture`,`Perennial_Crop`,`Silviculture`,`Sugarcane`,`Water` |
+| **Time series source** | Extracted from [`LANDSAT-OLI-16D`](https://data.inpe.br/stac/browser/collections/LANDSAT-16D-1) product available in Brazil Data Cube (BDC) |
+| **Time series temporal resolution** | 1-month composites (24 data points per sample, two years) |
+| **Time series attributes** | `BLUE`, `EVI`, `GREEN`, `MNDWI`, `NBR`, `NDVI`, `NIR08`, `RED`, `SWIR16`, `SWIR22` |
+| **Contact point** | [<img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" width="16" height="16" alt="ORCID iD icon"> Rolf Simoes](https://orcid.org/0000-0003-0953-4132) |
+| **Sponsor** | Restore+ Project |
+| **Hosting institution** | National Institute for Space Research - INPE |
+| **License** | <img style="display: inline-block; vertical-align: middle; margin-right: 5px;" src="./inst/extdata/licenses/Cc-by-nc-sa_icon.png" alt="CC BY Icon" width="70">[Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+
+The four datasets of the set:
+
+| **Samples ID** | **Samples size** | **Samples time period** | **GPKG file** |
+|----|----|----|----|
+| `samples_cerrado_landsat_2018` | `38304` | `2017-01-01` to `2018-12-01` | [download](https://github.com/restore-plus/lulcbrasil-samples/raw/refs/heads/main/inst/extdata/gpkg/samples_cerrado_landsat_2018.gpkg) |
+| `samples_cerrado_landsat_2020` | `27810` | `2019-01-01` to `2020-12-01` | [download](https://github.com/restore-plus/lulcbrasil-samples/raw/refs/heads/main/inst/extdata/gpkg/samples_cerrado_landsat_2020.gpkg) |
+| `samples_cerrado_landsat_2022` | `27134` | `2021-01-01` to `2022-12-01` | [download](https://github.com/restore-plus/lulcbrasil-samples/raw/refs/heads/main/inst/extdata/gpkg/samples_cerrado_landsat_2022.gpkg) |
+| `samples_cerrado_landsat_2024` | `27371` | `2023-01-01` to `2024-12-01` | [download](https://github.com/restore-plus/lulcbrasil-samples/raw/refs/heads/main/inst/extdata/gpkg/samples_cerrado_landsat_2024.gpkg) |
+
+To use the whole set in R, load the four datasets and bind them:
+
+``` r
+library(lulcbrasilsamples)
+
+data("samples_cerrado_landsat_2018", "samples_cerrado_landsat_2020",
+     "samples_cerrado_landsat_2022", "samples_cerrado_landsat_2024")
+
+samples_cerrado <- rbind(
+    samples_cerrado_landsat_2018, samples_cerrado_landsat_2020,
+    samples_cerrado_landsat_2022, samples_cerrado_landsat_2024
+)
+```
+
+<details>
+
+<summary>
+
+Click to learn how to explore the samples using SITS
+</summary>
+
+If you want to view the samples in R, you can use the
+[sits](https://github.com/e-sensing/sits) R package:
+
+``` r
+library(sits)
+plot(samples_cerrado)
+```
+
+To view it in am interactive map, use:
+
+``` r
+sits_view(samples_cerrado)
+```
+
+To learn more, please check the [sits R package
+book](https://e-sensing.github.io/sitsbook/index.html).
+</details>
+
 ## Base samples
 
 Samples provided by Brazilian agencies, universities, and scientific
